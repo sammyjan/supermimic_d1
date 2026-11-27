@@ -1,0 +1,26 @@
+[project]
+name = "supermimic-d1"
+version = "0.1.0"
+description = "SuperMimic world-model + BPTT locomotion training for D1/D1H wheeled robots (replaces the NP3O/PPO pipeline in ddc_ddt-new)"
+requires-python = ">=3.10"
+dependencies = [
+  "supermimic",
+  "mjlab",
+  "torch",
+  "tensordict",
+  "wandb",
+  "tyro",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"supermimic_d1" = ["assets/*.xml", "assets/d1h_meshes/*.STL"]
+
+[tool.ruff]
+line-length = 88
